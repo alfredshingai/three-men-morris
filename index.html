@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Three Men's Morris — a three-piece strategy game for two players. Place your pieces, then slide them to make a line of three.">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#fdf6e3">
   <title>Three Men's Morris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="paper-grain" aria-hidden="true"></div>
   <main class="game">
     <header class="game__header">
       <p class="eyebrow">A three-piece strategy game</p>
-      <h1>Three Men's Morris</h1>
+      <h1>Three Men's <span class="underline-sketch">Morris</span></h1>
       <p class="tagline">Place three pieces each, then slide one piece at a time. Make a line of three to win.</p>
     </header>
 
@@ -41,6 +45,7 @@
 
       <div class="controls">
         <button class="btn btn--primary" id="new-game" type="button">New game</button>
+        <button class="btn btn--ghost" id="toggle-moves" type="button" aria-pressed="true">Move hints: on</button>
         <button class="btn btn--ghost" id="reset-scores" type="button">Reset scores</button>
         <button class="btn btn--ghost" id="rules-toggle" type="button" aria-expanded="false" aria-controls="rules">Rules</button>
       </div>
@@ -50,7 +55,7 @@
         <ol>
           <li>Players take turns placing three pieces each on the 3×3 board.</li>
           <li>After all six pieces are placed, the first player moves first.</li>
-          <li>On each turn, move one of your pieces to an adjacent empty square — horizontal, vertical, or diagonal.</li>
+          <li>On each turn, move one of your pieces to an adjacent empty square — horizontal or vertical.</li>
           <li>You cannot jump over a piece or move to a non-adjacent square.</li>
           <li>The first player to line up three pieces in a row, column, or diagonal wins.</li>
           <li>If a player has no legal move, that player loses.</li>

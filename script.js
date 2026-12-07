@@ -1,6 +1,7 @@
 import { Game } from "./game.js";
 
 const STORAGE_KEY = "three-men-morris-score-v1";
+const MOVES_KEY = "three-men-morris-show-moves-v1";
 
 const game = new Game();
 const boardEl = document.getElementById("board");
@@ -13,9 +14,11 @@ const newGameBtn = document.getElementById("new-game");
 const resetScoresBtn = document.getElementById("reset-scores");
 const rulesToggle = document.getElementById("rules-toggle");
 const rulesEl = document.getElementById("rules");
+const toggleMovesBtn = document.getElementById("toggle-moves");
 
 const cells = [];
 let hintTimer = null;
+let showMoves = true;
 
 for (let index = 0; index < 9; index += 1) {
   const cell = document.createElement("button");
@@ -49,6 +52,40 @@ function saveScore() {
   }
 }
 
+function loadMovesPreference() {
+  try {
+    const raw = localStorage.getItem(MOVES_KEY);
+    if (raw === "true" || raw === "false") showMoves = raw === "true";
+  } catch {
+    showMoves = true;
+  }
+}
+
+function saveMovesPreference() {
+  try {
+    localStorage.setItem(MOVES_KEY, String(showMoves));
+  } catch {
+    return;
+  }
+}
+
+function updateMovesButton() {
+  toggleMovesBtn.textContent = showMoves ? "Move hints: on" : "Move hints: off";
+  toggleMovesBtn.setAttribute("aria-pressed", String(showMoves));
+}
+
+function displayStatus() {
+  if (game.phase === "movement" && game.selected !== null) {
+    if (game.legalTargets.length === 0) {
+      return `${game.current}: that piece has no legal moves. Select another piece.`;
+    }
+    if (!showMoves) {
+      return `${game.current}: move the selected piece to an adjacent empty square.`;
+    }
+  }
+  return game.status;
+}
+
 function cellLabel(index, piece, isTarget) {
   const row = Math.floor(index / 3) + 1;
   const col = (index % 3) + 1;
@@ -60,7 +97,7 @@ function cellLabel(index, piece, isTarget) {
 }
 
 function render() {
-  const targets = new Set(game.legalTargets);
+  const targets = new Set(showMoves ? game.legalTargets : []);
   boardEl.dataset.turn = game.current;
 
   cells.forEach((cell, index) => {
@@ -83,11 +120,12 @@ function render() {
     cell.setAttribute("aria-disabled", game.phase === "over" ? "true" : "false");
   });
 
-  statusEl.textContent = game.status;
+  statusEl.textContent = displayStatus();
   statusEl.dataset.tone = game.statusTone;
   scoreXEl.textContent = String(game.score.X);
   scoreOEl.textContent = String(game.score.O);
   scoreDrawEl.textContent = String(game.score.draw);
+  updateMovesButton();
 }
 
 function showHint(text) {
@@ -137,6 +175,13 @@ resetScoresBtn.addEventListener("click", () => {
   showHint("Scores reset.");
 });
 
+toggleMovesBtn.addEventListener("click", () => {
+  showMoves = !showMoves;
+  saveMovesPreference();
+  render();
+  showHint(showMoves ? "Move hints on." : "Move hints off.");
+});
+
 rulesToggle.addEventListener("click", () => {
   const isOpening = rulesEl.hidden;
   rulesEl.hidden = !isOpening;
@@ -180,4 +225,5 @@ boardEl.addEventListener("keydown", (event) => {
 });
 
 loadScore();
+loadMovesPreference();
 render();

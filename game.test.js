@@ -67,7 +67,7 @@ test("a piece slides to an adjacent empty square", () => {
 
   assert.equal(game.click(1).changed, true);
   assert.equal(game.selected, 1);
-  assert.deepEqual(game.legalTargets.toSorted((a, b) => a - b), [2, 5]);
+  assert.deepEqual(game.legalTargets.toSorted((a, b) => a - b), [2]);
 
   assert.equal(game.click(2).changed, true);
   assert.equal(game.board[1], null);
@@ -118,8 +118,8 @@ test("clicking a selected piece deselects it", () => {
 });
 
 test("movement can win the game", () => {
-  const game = movementGame(["X", "X", null, "O", "X", "O", null, null, null]);
-  move(game, 4, 2);
+  const game = movementGame(["X", null, "X", "O", "X", "O", null, "O", null]);
+  move(game, 4, 1);
   assert.equal(game.winner, "X");
   assert.deepEqual(game.winningLine, [0, 1, 2]);
   assert.equal(game.phase, "over");
@@ -127,14 +127,12 @@ test("movement can win the game", () => {
 });
 
 test("threefold repetition is a draw", () => {
-  const game = movementGame(["X", "X", "O", "X", "O", "O", null, null, null]);
+  const game = movementGame(["X", null, "X", "O", null, "O", "X", null, "O"]);
   const cycle = [
-    [3, 7],
-    [5, 8],
-    [7, 6],
-    [8, 7],
-    [6, 3],
-    [7, 5],
+    [0, 1],
+    [3, 4],
+    [1, 0],
+    [4, 3],
   ];
 
   for (let round = 0; round < 2; round += 1) {
@@ -172,12 +170,19 @@ test("resetScores clears the scoreboard", () => {
   assert.deepEqual(game.score, { X: 0, O: 0, draw: 0 });
 });
 
-test("isAdjacent covers orthogonal and diagonal neighbors", () => {
-  assert.equal(isAdjacent(4, 0), true);
+test("isAdjacent covers orthogonal neighbors only", () => {
   assert.equal(isAdjacent(4, 1), true);
-  assert.equal(isAdjacent(4, 2), true);
-  assert.equal(isAdjacent(0, 8), false);
+  assert.equal(isAdjacent(4, 3), true);
+  assert.equal(isAdjacent(4, 5), true);
+  assert.equal(isAdjacent(4, 7), true);
+  assert.equal(isAdjacent(4, 0), false);
+  assert.equal(isAdjacent(4, 2), false);
+  assert.equal(isAdjacent(4, 6), false);
+  assert.equal(isAdjacent(4, 8), false);
+  assert.equal(isAdjacent(0, 1), true);
+  assert.equal(isAdjacent(0, 3), true);
   assert.equal(isAdjacent(0, 2), false);
+  assert.equal(isAdjacent(0, 8), false);
 });
 
 test("findWinningLine finds rows, columns, and diagonals", () => {

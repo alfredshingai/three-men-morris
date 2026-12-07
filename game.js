@@ -19,6 +19,7 @@ export const NEIGHBORS = Object.freeze(
     for (let rowOffset = -1; rowOffset <= 1; rowOffset += 1) {
       for (let colOffset = -1; colOffset <= 1; colOffset += 1) {
         if (rowOffset === 0 && colOffset === 0) continue;
+        if (rowOffset !== 0 && colOffset !== 0) continue;
         const nextRow = row + rowOffset;
         const nextCol = col + colOffset;
         if (nextRow >= 0 && nextRow < 3 && nextCol >= 0 && nextCol < 3) {

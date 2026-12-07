@@ -1,6 +1,6 @@
 # Three Men's Morris
 
-A tiny, dependency-free browser game for two players. Each player has three
+A tiny browser game for two players. Each player has three
 pieces: place them on the 3×3 board, then slide one piece at a time to an
 adjacent empty square. The first player to make a line of three wins.
 
@@ -13,7 +13,7 @@ adjacent empty square. The first player to make a line of three wins.
 1. Players take turns placing three pieces each on the 3×3 board.
 2. Once all six pieces are placed, the player who placed first moves first.
 3. On each turn, move one of your pieces to an adjacent empty square —
-   horizontally, vertically, or diagonally.
+   horizontally or vertically. Diagonal moves are not allowed.
 4. You cannot jump over a piece or move to a non-adjacent square.
 5. The first player to line up three pieces in a row, column, or diagonal wins.
 6. If a player has no legal move, that player loses.
@@ -23,11 +23,11 @@ adjacent empty square. The first player to make a line of three wins.
 
 - Local two-player play
 - Placement and movement phases
-- Legal-move highlighting
+- Toggleable legal-move hints
 - Keyboard-friendly board navigation
 - Persistent scoreboard using `localStorage`
 - Responsive, reduced-motion-friendly UI
-- No frameworks, no build step, no dependencies
+- No frameworks, no build step, no JavaScript dependencies
 
 ## Run locally
 
