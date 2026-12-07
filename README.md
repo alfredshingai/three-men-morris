@@ -4,7 +4,7 @@ A tiny, dependency-free browser game for two players. Each player has three
 pieces: place them on the 3×3 board, then slide one piece at a time to an
 adjacent empty square. The first player to make a line of three wins.
 
-**Play it:** https://alfredshingai.github.io/three-men-morris/
+**Play it:** https://alfredshingai.dev/three-men-morris/
 
 ![Three Men's Morris screenshot](docs/screenshot.png)
 
