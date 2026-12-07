@@ -1,0 +1,17 @@
+{
+  "name": "three-men-morris",
+  "version": "1.0.0",
+  "description": "A three-piece strategy game for the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "game",
+    "three-mens-morris",
+    "tic-tac-toe",
+    "vanilla-js"
+  ],
+  "license": "MIT"
+}
